@@ -1,0 +1,51 @@
+/*
+ * Глобальные стили. Только то, что касается всей страницы целиком.
+ * Цвета берём из CSS-переменных, которые создаются из src/theme/tokens.ts.
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Цифры одинаковой ширины — чтобы столбцы в таблице и счёт не "прыгали" */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--app-primary-soft);
+}
+
+/* Тонкая полоса прокрутки в тёмной теме */
+* {
+  scrollbar-color: var(--app-border-strong) transparent;
+}
+
+/* Анимация пульсирующей точки "идёт матч" */
+@keyframes app-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--app-live);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Если пользователь отключил анимации в системе — не анимируем */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

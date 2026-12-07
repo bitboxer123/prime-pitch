@@ -1,0 +1,23 @@
+// Все базовые UI-компоненты проекта (7 групп из задачи). Импортировать так:
+// import { AppButton, Panel } from '@/components/ui';
+export * from './AppButton';
+export * from './AppTextInput';
+export * from './AppSelect';
+export * from './Panel';
+export * from './StatusBadge';
+export * from './AppTabs';
+export * from './AppAlert';
+export * from './Icon';
+export * from './AppIconButton';
+export * from './SearchInput';
+export * from './FilterChips';
+export * from './AppSegmented';
+export * from './AppSwitch';
+export * from './AppCheckbox';
+export * from './AppPagination';
+export * from './DataTable';
+export * from './AppModal';
+export * from './AppTooltip';
+export * from './AppNotification';
+export * from './LoadingState';
+export * from './EmptyState';

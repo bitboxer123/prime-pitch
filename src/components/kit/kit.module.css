@@ -1,0 +1,184 @@
+/* Стили только для страницы UI Kit */
+
+.section {
+  padding-block: var(--mantine-spacing-xl);
+  border-top: 1px solid var(--app-border);
+  /* чтобы при переходе по якорю заголовок не прятался под шапкой */
+  scroll-margin-top: 4.5rem;
+}
+
+.sectionTitle {
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.subtitle {
+  margin-top: var(--mantine-spacing-lg);
+  margin-bottom: var(--mantine-spacing-sm);
+  color: var(--app-text-muted);
+  font-size: var(--mantine-font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+}
+
+.stateLabel {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--app-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Навигация по разделам */
+.navGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  margin-top: var(--mantine-spacing-lg);
+  margin-bottom: var(--mantine-spacing-lg);
+}
+
+.navGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+}
+
+.navGroupTitle {
+  min-width: 6.5rem;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--app-text-subtle);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+}
+
+.navLink {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--app-text-muted);
+  text-decoration: none;
+  transition:
+    color var(--app-motion-fast),
+    border-color var(--app-motion-fast),
+    background-color var(--app-motion-fast);
+}
+
+.navLink:hover {
+  color: var(--app-text);
+  border-color: var(--app-primary);
+  background-color: var(--app-primary-soft);
+}
+
+/* Образцы цветов */
+.swatch {
+  height: 4.5rem;
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid var(--app-border-strong);
+}
+
+/* Палитры по 10 оттенков */
+.paletteRow {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.paletteCell {
+  height: 2.25rem;
+  border-radius: var(--mantine-radius-sm);
+  border: 1px solid var(--app-border-strong);
+}
+
+.paletteCell[data-main] {
+  outline: 2px solid var(--app-text);
+  outline-offset: 2px;
+}
+
+/* Образцы отступов, скруглений, теней */
+.spacingBar {
+  height: 1rem;
+  border-radius: 2px;
+  background-color: var(--app-primary);
+}
+
+.radiusBox {
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid var(--app-primary);
+  background-color: var(--app-primary-soft);
+}
+
+.shadowBox {
+  height: 5rem;
+  border-radius: var(--mantine-radius-lg);
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+/* Сетка состояний кнопок: на телефоне прокручивается по горизонтали */
+.buttonGrid {
+  overflow-x: auto;
+  padding-bottom: var(--mantine-spacing-xs);
+}
+
+.buttonRow {
+  display: grid;
+  grid-template-columns: 7rem repeat(5, minmax(8rem, 1fr));
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  min-width: 48rem;
+  padding-block: var(--mantine-spacing-xs);
+}
+
+.rowLabel {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+/* Ячейка в наборе иконок */
+.iconCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-xs);
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+
+/* Термин с подсказкой: пунктирное подчёркивание */
+.term {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  border-bottom: 1px dashed var(--app-text-muted);
+  cursor: help;
+}

@@ -1,0 +1,170 @@
+/*
+ * Дополнительные стили для компонентов Mantine.
+ * Все значения берутся из CSS-переменных темы (--app-* и --mantine-*),
+ * поэтому здесь нет "голых" цветов.
+ */
+
+/* ---------- Кнопка ---------- */
+.button {
+  font-weight: 600;
+  transition:
+    background-color var(--app-motion-normal),
+    box-shadow var(--app-motion-normal),
+    transform var(--app-motion-fast);
+}
+
+/* Наведение на залитую кнопку — неоновое свечение цвета самой кнопки */
+.button:where([data-variant='filled']):not(:disabled, [data-disabled], [data-loading]):hover {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--button-bg) 28%, transparent);
+}
+
+/* Нажатие — кнопка чуть "проваливается" */
+.button:not(:disabled, [data-disabled], [data-loading]):active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ---------- Карточка ---------- */
+.card {
+  border-color: var(--app-border);
+}
+
+/* ---------- Поля ввода ---------- */
+.label {
+  margin-bottom: calc(var(--mantine-spacing-xs) / 2);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.input {
+  background-color: var(--app-surface-raised);
+  border-color: var(--app-border);
+  transition:
+    border-color var(--app-motion-fast),
+    box-shadow var(--app-motion-fast);
+}
+
+.input:hover:not(:disabled, [data-disabled], [data-error]) {
+  border-color: var(--app-border-strong);
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: var(--app-primary);
+  box-shadow: var(--app-glow-primary);
+}
+
+.input[data-error] {
+  border-color: var(--app-error);
+}
+
+.input[data-error]:focus {
+  box-shadow: 0 0 0 3px var(--app-error-soft);
+}
+
+/* ---------- Выпадающий список ---------- */
+.dropdown {
+  background-color: var(--app-surface-raised);
+  border-color: var(--app-border);
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+.option {
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* ---------- Бейдж ---------- */
+.badge {
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Таблица ---------- */
+.th {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}
+
+.tr {
+  transition: background-color var(--app-motion-fast);
+}
+
+/* ---------- Вкладки ---------- */
+.tabList {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color var(--app-motion-fast),
+    background-color var(--app-motion-fast);
+}
+
+/* ---------- Уведомление ---------- */
+.alert {
+  border: 1px solid var(--app-border);
+}
+
+.alertTitle {
+  font-weight: 700;
+}
+
+/* ---------- Модальное окно ---------- */
+.modalContent {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+.modalHeader {
+  background-color: var(--app-surface);
+}
+
+.modalTitle {
+  font-family: var(--mantine-font-family-headings);
+  font-weight: 700;
+  font-size: var(--mantine-font-size-lg);
+}
+
+/* ---------- Всплывающая подсказка ---------- */
+.tooltip {
+  border: 1px solid var(--app-border-strong);
+  box-shadow: var(--mantine-shadow-md);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 500;
+}
+
+/* ---------- Уведомление-тост ---------- */
+.notification {
+  background-color: var(--app-surface-raised);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+/* ---------- Переключатель-фильтр ---------- */
+.segmentedRoot {
+  background-color: var(--app-surface-raised);
+  border: 1px solid var(--app-border);
+}
+
+.segmentedIndicator {
+  background-color: var(--app-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--app-primary);
+}
+
+.segmentedLabel {
+  font-weight: 600;
+}
+
+/* ---------- Чип-фильтр ---------- */
+.chipLabel {
+  font-weight: 600;
+}
