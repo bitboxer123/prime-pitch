@@ -1,0 +1,8 @@
+.forceHover {
+  border-color: var(--app-border-strong) !important;
+}
+
+.forceFocus {
+  border-color: var(--app-primary) !important;
+  box-shadow: var(--app-glow-primary) !important;
+}

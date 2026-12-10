@@ -1,0 +1,8 @@
+.liveDot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--app-live);
+  animation: app-pulse 1.6s infinite;
+}

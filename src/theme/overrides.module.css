@@ -1,10 +1,4 @@
-/*
- * Дополнительные стили для компонентов Mantine.
- * Все значения берутся из CSS-переменных темы (--app-* и --mantine-*),
- * поэтому здесь нет "голых" цветов.
- */
-
-/* ---------- Кнопка ---------- */
+/* Кнопка */
 .button {
   font-weight: 600;
   transition:
@@ -13,22 +7,20 @@
     transform var(--app-motion-fast);
 }
 
-/* Наведение на залитую кнопку — неоновое свечение цвета самой кнопки */
 .button:where([data-variant='filled']):not(:disabled, [data-disabled], [data-loading]):hover {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--button-bg) 28%, transparent);
 }
 
-/* Нажатие — кнопка чуть "проваливается" */
 .button:not(:disabled, [data-disabled], [data-loading]):active {
   transform: translateY(1px) scale(0.98);
 }
 
-/* ---------- Карточка ---------- */
+/* Карточка */
 .card {
   border-color: var(--app-border);
 }
 
-/* ---------- Поля ввода ---------- */
+/* Поля ввода */
 .label {
   margin-bottom: calc(var(--mantine-spacing-xs) / 2);
   font-size: var(--mantine-font-size-sm);
@@ -62,7 +54,7 @@
   box-shadow: 0 0 0 3px var(--app-error-soft);
 }
 
-/* ---------- Выпадающий список ---------- */
+/* Выпадающий список */
 .dropdown {
   background-color: var(--app-surface-raised);
   border-color: var(--app-border);
@@ -73,14 +65,14 @@
   border-radius: var(--mantine-radius-sm);
 }
 
-/* ---------- Бейдж ---------- */
+/* Бейдж */
 .badge {
   text-transform: none;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
 
-/* ---------- Таблица ---------- */
+/* Таблица */
 .th {
   font-size: var(--mantine-font-size-xs);
   font-weight: 600;
@@ -94,7 +86,7 @@
   transition: background-color var(--app-motion-fast);
 }
 
-/* ---------- Вкладки ---------- */
+/* Вкладки */
 .tabList {
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -109,7 +101,7 @@
     background-color var(--app-motion-fast);
 }
 
-/* ---------- Уведомление ---------- */
+/* Уведомление */
 .alert {
   border: 1px solid var(--app-border);
 }
@@ -118,7 +110,7 @@
   font-weight: 700;
 }
 
-/* ---------- Модальное окно ---------- */
+/* Модальное окно */
 .modalContent {
   background-color: var(--app-surface);
   border: 1px solid var(--app-border);
@@ -134,7 +126,7 @@
   font-size: var(--mantine-font-size-lg);
 }
 
-/* ---------- Всплывающая подсказка ---------- */
+/* Всплывающая подсказка */
 .tooltip {
   border: 1px solid var(--app-border-strong);
   box-shadow: var(--mantine-shadow-md);
@@ -142,14 +134,14 @@
   font-weight: 500;
 }
 
-/* ---------- Уведомление-тост ---------- */
+/* Уведомление-тост */
 .notification {
   background-color: var(--app-surface-raised);
   border: 1px solid var(--app-border);
   box-shadow: var(--mantine-shadow-lg);
 }
 
-/* ---------- Переключатель-фильтр ---------- */
+/* Переключатель-фильтр */
 .segmentedRoot {
   background-color: var(--app-surface-raised);
   border: 1px solid var(--app-border);
@@ -164,7 +156,7 @@
   font-weight: 600;
 }
 
-/* ---------- Чип-фильтр ---------- */
+/* Чип-фильтр */
 .chipLabel {
   font-weight: 600;
 }

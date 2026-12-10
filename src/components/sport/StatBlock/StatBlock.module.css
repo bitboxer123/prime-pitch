@@ -1,0 +1,56 @@
+.label {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-text-muted);
+}
+
+.value {
+  font-family: var(--mantine-font-family-headings);
+  font-size: var(--app-score-md);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text);
+}
+
+.value[data-accent] {
+  color: var(--app-accent);
+}
+
+.unit {
+  margin-left: 0.25rem;
+  font-family: var(--mantine-font-family);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+.delta {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta[data-trend='up'] {
+  color: var(--app-success);
+}
+.delta[data-trend='down'] {
+  color: var(--app-error);
+}
+.delta[data-trend='flat'] {
+  color: var(--app-text-muted);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-primary-soft);
+  color: var(--app-primary);
+  flex-shrink: 0;
+}

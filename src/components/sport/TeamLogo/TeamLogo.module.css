@@ -1,0 +1,10 @@
+.logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.text {
+  font-family: var(--mantine-font-family-headings);
+  font-weight: 700;
+  paint-order: stroke;
+}

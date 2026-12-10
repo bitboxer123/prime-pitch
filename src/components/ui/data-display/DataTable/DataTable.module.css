@@ -1,0 +1,31 @@
+.wrapper {
+  position: relative;
+}
+
+.filler {
+  border-bottom-color: transparent !important;
+}
+
+.filler:hover {
+  background-color: transparent !important;
+}
+
+.overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-sm);
+}
+
+.alert {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.pagination {
+  margin-top: var(--mantine-spacing-md);
+}

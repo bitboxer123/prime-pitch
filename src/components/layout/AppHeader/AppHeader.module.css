@@ -1,0 +1,13 @@
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+  height: 100%;
+  padding-inline: var(--mantine-spacing-md);
+}
+
+.logoLink {
+  display: inline-flex;
+  text-decoration: none;
+}

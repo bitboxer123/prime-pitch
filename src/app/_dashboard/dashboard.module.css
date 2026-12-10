@@ -1,0 +1,91 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-lg);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+}
+
+.eyebrow {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--app-accent);
+}
+
+.kpiLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--mantine-radius-lg);
+  transition: transform var(--app-motion-normal);
+}
+
+.kpiLink:hover {
+  transform: translateY(-2px);
+}
+
+.kpiLink:hover :global(.mantine-Card-root) {
+  border-color: var(--app-border-strong);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mantine-spacing-md);
+  align-items: end;
+}
+
+@media (min-width: 62em) {
+  .filters {
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.4fr) auto;
+  }
+}
+
+.chips,
+.demo {
+  min-width: 0;
+}
+
+.hintIcon {
+  display: inline-flex;
+  color: var(--app-text-muted);
+  cursor: help;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mantine-spacing-lg);
+}
+
+@media (min-width: 75em) {
+  .grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-lg);
+  min-width: 0;
+}
+
+.seasonSelect {
+  max-width: 10rem;
+}
+
+.chipsRow {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}

@@ -1,0 +1,17 @@
+.root {
+  position: relative;
+}
+
+.content[data-hidden] {
+  visibility: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-md);
+}

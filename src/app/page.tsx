@@ -1,121 +1,214 @@
 'use client';
 
-/**
- * ГЛАВНАЯ СТРАНИЦА "ОБЗОР" — пример того, как из компонентов UI Kit собирается страница сайта.
- * Адрес: http://localhost:3000
- */
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Container, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { AppButton, AppSelect, AppTabs, Panel } from '@/components/ui';
-import { MatchCard, StandingsTable, StatBlock, StatComparison } from '@/components/sport';
-import { featuredMatchStats, getTeam, matches, roundKpis, standings, type Match } from '@/data/mock';
-import { brand } from '@/config/brand';
-import classes from './page.module.css';
+import { useMemo, useState } from 'react';
+import { Container } from '@mantine/core';
+import { routes } from '@/config';
+import { commonTexts, dashboardTexts, matchCardTexts, standingsTexts } from '@/data/texts';
+import { useDashboardData } from '@/hooks';
+import {
+  countMatchesByCompetition,
+  filterMatchesByCompetitions,
+  getCurrentSeasonOf,
+  getDatabaseCounts,
+  getLeagueSeasons,
+  getRecentResults,
+  getSeasonStandings,
+  getUpcomingMatches,
+  matchIncludesTeam,
+  toMatchView,
+} from '@/lib';
+import { emptyDashboardData } from '@/lib/api';
+import type { DemoMode } from '@/types';
+import {
+  CompetitionsPanel,
+  DashboardFilters,
+  DashboardHeader,
+  KpiGrid,
+  RecentResultsPanel,
+  StandingsPanel,
+  UpcomingMatchesPanel,
+  type KpiItem,
+  type PanelEmptyProps,
+} from './_dashboard';
+import classes from './_dashboard/dashboard.module.css';
 
-function MatchGrid({ items, loading }: { items: Match[]; loading: boolean }) {
-  if (items.length === 0) {
-    return (
-      <Text c="dimmed" size="sm">
-        Матчей нет.
-      </Text>
-    );
-  }
-  return (
-    <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-      {items.map((match) => (
-        <MatchCard key={match.id} match={match} loading={loading} />
-      ))}
-    </SimpleGrid>
-  );
-}
+const UPCOMING_LIMIT = 4;
+const RESULTS_LIMIT = 5;
+const STANDINGS_ROWS = 8;
+const COMPETITIONS_ROWS = 2;
+const texts = dashboardTexts;
 
 export default function HomePage() {
-  const router = useRouter();
-  const [season, setSeason] = useState<string | null>('2026/27');
-  const [loading, setLoading] = useState(false);
+  const [demoMode, setDemoMode] = useState<DemoMode>('normal');
+  const [query, setQuery] = useState('');
+  const [competitionIds, setCompetitionIds] = useState<string[]>([]);
+  const [selectedSeasonId, setSelectedSeasonId] = useState<string | null>(null);
 
-  // Имитация обновления данных: на 1,2 секунды показываем состояние загрузки
-  const refresh = () => {
-    setLoading(true);
-    setTimeout(() => setLoading(false), 1200);
+  const { status, data, reload } = useDashboardData(demoMode);
+  const loading = status === 'loading';
+  const source = data ?? emptyDashboardData;
+
+  const counts = getDatabaseCounts(source);
+  const isError = status === 'error';
+  const filtersActive = query.trim() !== '' || competitionIds.length > 0;
+
+  const resetFilters = () => {
+    setQuery('');
+    setCompetitionIds([]);
   };
 
-  const liveMatches = matches.filter((match) => match.status === 'live');
-  const finishedMatches = matches.filter((match) => match.status === 'finished');
-  const upcomingMatches = matches.filter((match) => match.status === 'scheduled' || match.status === 'postponed');
+  const kpiItems: KpiItem[] = [
+    { key: 'matches', ...texts.kpi.matches, value: isError ? '—' : counts.matches, icon: 'ball', href: routes.matches },
+    { key: 'teams', ...texts.kpi.teams, value: isError ? '—' : counts.teams, icon: 'shield', href: routes.teams },
+    {
+      key: 'competitions',
+      ...texts.kpi.competitions,
+      value: isError ? '—' : counts.competitions,
+      icon: 'trophy',
+      href: routes.competitions,
+    },
+    { key: 'seasons', ...texts.kpi.seasons, value: isError ? '—' : counts.seasons, icon: 'calendar' },
+  ];
+
+  const competitionOptions = source.competitions.map((competition) => ({
+    value: competition.id,
+    label: competition.name,
+    count: countMatchesByCompetition(source.matches, source.seasons, competition.id),
+  }));
+
+  const { upcoming, results } = useMemo(() => {
+    const filtered = filterMatchesByCompetitions(source.matches, source.seasons, competitionIds);
+    const byTeam = (list: typeof filtered) => list.map(toMatchView).filter((match) => matchIncludesTeam(match, query));
+    return {
+      upcoming: byTeam(getUpcomingMatches(filtered)).slice(0, UPCOMING_LIMIT),
+      results: byTeam(getRecentResults(filtered)).slice(0, RESULTS_LIMIT),
+    };
+  }, [source, competitionIds, query]);
+
+  const leagueSeasons = getLeagueSeasons(source.seasons, source.competitions);
+  const seasonOptions = leagueSeasons.map((season) => ({ value: season.id, label: season.name }));
+  const currentLeagueSeason = leagueSeasons.find((season) => season.isCurrent);
+  const seasonId = selectedSeasonId ?? currentLeagueSeason?.id ?? null;
+  const standingRows = seasonId ? getSeasonStandings(source.standings, seasonId) : [];
+  const leagueName = source.competitions.find((item) => item.type === 'league')?.name;
+
+  const competitionRows = source.competitions.map((competition) => ({
+    id: competition.id,
+    name: competition.name,
+    type: competition.type,
+    currentSeason: getCurrentSeasonOf(source.seasons, competition)?.name,
+    matchesCount: countMatchesByCompetition(source.matches, source.seasons, competition.id),
+  }));
+
+  const errorState: PanelEmptyProps = {
+    icon: 'alert',
+    title: texts.error.title,
+    description: texts.error.description,
+    action: { label: texts.error.retry, onClick: reload },
+  };
+
+  const matchesStateFor = (block: 'upcoming' | 'results', list: unknown[]): PanelEmptyProps | undefined => {
+    if (isError) return errorState;
+    if (list.length > 0) return undefined;
+    if (source.matches.length === 0) {
+      return {
+        icon: 'calendar',
+        title: texts[block].emptyTitle,
+        description: texts[block].emptyDescription,
+        action: { label: texts.importData, href: routes.import },
+      };
+    }
+    if (filtersActive) {
+      return {
+        icon: 'search',
+        title: texts.filteredEmpty.title,
+        description: texts.filteredEmpty.description,
+        action: { label: texts.filters.reset, onClick: resetFilters },
+      };
+    }
+    return { icon: 'calendar', title: texts[block].emptyTitle, description: texts[block].emptyDescription };
+  };
+
+  let standingsState: PanelEmptyProps | undefined;
+  if (isError) standingsState = errorState;
+  else if (standingRows.length === 0) {
+    standingsState = {
+      icon: 'trophy',
+      title: texts.standings.emptyTitle,
+      description: texts.standings.emptyDescription,
+    };
+  }
 
   return (
     <Container size="xl" py="xl">
-      {/* ---------- Заголовок страницы ---------- */}
-      <div className={classes.hero}>
-        <Stack gap={6}>
-          <span className={classes.eyebrow}>Лига Север · 18 тур</span>
-          <Title order={1}>Обзор тура</Title>
-          <Text c="dimmed" maw={560}>
-            Матчи, турнирная таблица и ключевые цифры. Данные тестовые, клубы выдуманные.
-          </Text>
-        </Stack>
-        <Group gap="sm" align="flex-end">
-          <AppSelect aria-label="Сезон" data={['2025/26', '2026/27']} value={season} onChange={setSeason} w={130} />
-          <AppButton variant="secondary" loading={loading} onClick={refresh}>
-            Обновить
-          </AppButton>
-        </Group>
+      <div className={classes.page}>
+        <DashboardHeader texts={texts} importHref={routes.import} loading={loading} onRefresh={reload} />
+
+        <DashboardFilters
+          texts={texts.filters}
+          demoModes={texts.demoModes}
+          clearLabel={commonTexts.search.clear}
+          query={query}
+          onQueryChange={setQuery}
+          competitionOptions={competitionOptions}
+          competitionIds={competitionIds}
+          onCompetitionsChange={setCompetitionIds}
+          demoMode={demoMode}
+          onDemoModeChange={setDemoMode}
+          disabled={status !== 'success'}
+          loading={loading}
+        />
+
+        <KpiGrid items={kpiItems} loading={loading} />
+
+        <div className={classes.grid}>
+          <div className={classes.column}>
+            <UpcomingMatchesPanel
+              texts={texts.upcoming}
+              cardTexts={matchCardTexts}
+              matches={upcoming}
+              loading={loading}
+              limit={UPCOMING_LIMIT}
+              allHref={routes.matches}
+              state={matchesStateFor('upcoming', upcoming)}
+            />
+            <RecentResultsPanel
+              texts={texts.results}
+              finishedCaption={matchCardTexts.caption.finished}
+              matches={results}
+              loading={loading}
+              limit={RESULTS_LIMIT}
+              allHref={routes.matches}
+              state={matchesStateFor('results', results)}
+            />
+          </div>
+
+          <div className={classes.column}>
+            <StandingsPanel
+              texts={texts.standings}
+              tableTexts={standingsTexts}
+              subtitle={leagueName}
+              rows={standingRows}
+              loading={loading}
+              rowsCount={STANDINGS_ROWS}
+              seasonOptions={seasonOptions}
+              seasonId={seasonId}
+              onSeasonChange={setSelectedSeasonId}
+              moreHref={routes.competitions}
+              state={standingsState}
+            />
+            <CompetitionsPanel
+              texts={texts.competitions}
+              tableTexts={commonTexts.table}
+              rows={competitionRows}
+              loading={loading}
+              error={isError ? texts.error.description : undefined}
+              rowsCount={COMPETITIONS_ROWS}
+              allHref={routes.competitions}
+            />
+          </div>
+        </div>
       </div>
-
-      {/* ---------- Ключевые цифры ---------- */}
-      <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="md">
-        {roundKpis.map((kpi, index) => (
-          <StatBlock key={kpi.label} {...kpi} accent={index === 0} loading={loading} />
-        ))}
-      </SimpleGrid>
-
-      {/* ---------- Матчи + таблица ---------- */}
-      <div className={classes.layout}>
-        <Panel title="Матчи тура">
-          <AppTabs
-            items={[
-              {
-                value: 'live',
-                label: 'Live',
-                count: liveMatches.length,
-                content: <MatchGrid items={liveMatches} loading={loading} />,
-              },
-              {
-                value: 'results',
-                label: 'Результаты',
-                count: finishedMatches.length,
-                content: <MatchGrid items={finishedMatches} loading={loading} />,
-              },
-              {
-                value: 'upcoming',
-                label: 'Скоро',
-                count: upcomingMatches.length,
-                content: <MatchGrid items={upcomingMatches} loading={loading} />,
-              },
-            ]}
-          />
-        </Panel>
-
-        <Panel
-          title="Турнирная таблица"
-          actions={
-            <AppButton variant="ghost" size="xs" onClick={() => router.push('/ui-kit#standings')}>
-              Полная
-            </AppButton>
-          }
-        >
-          <StandingsTable rows={standings} compact loading={loading} />
-        </Panel>
-      </div>
-
-      {/* ---------- Статистика матча дня ---------- */}
-      <Panel title="Матч дня: статистика" subtitle="Звезда Севера — Стальные Волки, идёт 67-я минута" mt="lg">
-        <StatComparison home={getTeam('zvs')} away={getTeam('vlk')} stats={featuredMatchStats} loading={loading} />
-      </Panel>
-
-      <footer className={classes.footer}>{brand.name} · учебный проект · все клубы и данные вымышлены</footer>
     </Container>
   );
 }

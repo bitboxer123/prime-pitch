@@ -1,0 +1,12 @@
+.interactive {
+  transition:
+    border-color var(--app-motion-normal),
+    transform var(--app-motion-normal),
+    box-shadow var(--app-motion-normal);
+}
+
+.interactive:hover {
+  border-color: var(--app-border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--mantine-shadow-md);
+}

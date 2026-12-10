@@ -1,0 +1,24 @@
+.root {
+  text-align: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--app-surface-raised);
+  border: 1px dashed var(--app-border-strong);
+  color: var(--app-text-muted);
+}
+
+.icon[data-compact] {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.action {
+  margin-top: var(--mantine-spacing-xs);
+}

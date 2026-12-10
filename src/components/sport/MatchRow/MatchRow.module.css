@@ -1,0 +1,52 @@
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-sm) 0;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.meta {
+  min-width: 0;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+}
+
+.team[data-side='home'] {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+@media (max-width: 36em) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .meta {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: var(--mantine-spacing-xs);
+  }
+}
+
+.scoreSkeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--mantine-spacing-xs) / 2);
+  min-width: 5rem;
+}
+
+.row[data-placeholder] {
+  visibility: hidden;
+}

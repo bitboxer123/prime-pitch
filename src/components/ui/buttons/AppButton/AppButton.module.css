@@ -1,0 +1,12 @@
+.forceHover {
+  background-color: var(--button-hover) !important;
+}
+
+.forceHover:where([data-variant='filled']) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--button-bg) 28%, transparent);
+}
+
+.forceActive {
+  background-color: var(--button-hover) !important;
+  transform: translateY(1px) scale(0.98);
+}

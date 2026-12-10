@@ -1,4 +1,3 @@
-// Порядок импортов важен: сначала базовые стили Mantine, потом наши.
 import '@mantine/core/styles.css';
 import './globals.css';
 
@@ -6,27 +5,18 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import { Inter, Unbounded } from 'next/font/google';
-import { AppHeader } from '@/components/layout/AppHeader';
-import { brand } from '@/config/brand';
+import { AppLayout } from '@/components/layout';
+import { brand, routes } from '@/config';
+import { adminUser, profileMenu, sidebarGroups } from '@/data/navigation';
+import { layoutTexts } from '@/data/texts';
 import { Providers } from './providers';
 
-// Шрифт для обычного текста
-const inter = Inter({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-body',
-  display: 'swap',
-});
-
-// Шрифт для заголовков и цифр счёта — широкий, "спортивный"
-const unbounded = Unbounded({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-display',
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-body', display: 'swap' });
+const unbounded = Unbounded({ subsets: ['latin', 'cyrillic'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   title: `${brand.name} — ${brand.tagline}`,
-  description: 'Матчи, турнирная таблица, статистика и UI Kit проекта',
+  description: 'Матчи, соревнования, команды и статистика',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -40,10 +30,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <ColorSchemeScript defaultColorScheme="dark" forceColorScheme="dark" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Providers>
-          <AppHeader />
-          <main>{children}</main>
+          <AppLayout
+            brand={brand}
+            homeHref={routes.home}
+            sidebarGroups={sidebarGroups}
+            user={adminUser}
+            profileMenu={profileMenu}
+            texts={layoutTexts}
+          >
+            {children}
+          </AppLayout>
         </Providers>
       </body>
     </html>

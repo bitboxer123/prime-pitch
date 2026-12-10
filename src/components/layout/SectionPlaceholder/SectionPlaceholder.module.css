@@ -1,0 +1,23 @@
+.content {
+  text-align: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background-color: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.features {
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-md);
+  border: 1px dashed var(--app-border-strong);
+  text-align: left;
+}
