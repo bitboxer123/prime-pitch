@@ -2,6 +2,23 @@
   position: relative;
 }
 
+.table {
+  /* Ширина колонок не зависит от содержимого — таблица не прыгает при загрузке и смене страницы */
+  table-layout: fixed;
+}
+
+.skeleton {
+  width: 60%;
+}
+
+.skeleton[data-align='center'] {
+  margin-inline: auto;
+}
+
+.skeleton[data-align='right'] {
+  margin-left: auto;
+}
+
 .filler {
   border-bottom-color: transparent !important;
 }
@@ -19,6 +36,14 @@
   align-items: center;
   justify-content: center;
   padding: var(--mantine-spacing-sm);
+}
+
+.overlay[data-cover] {
+  padding: var(--mantine-spacing-xs) 0;
+}
+
+.hiddenHead {
+  visibility: hidden;
 }
 
 .alert {

@@ -3,18 +3,19 @@
 import Link from 'next/link';
 import { Avatar, Badge, Group, Menu, Text, UnstyledButton } from '@mantine/core';
 import { Icon } from '@/components/ui';
-import type { AdminUser, ProfileMenuItem } from '@/types';
+import type { ProfileMenuItem, ProfileUser } from '@/types';
 import classes from './AdminProfile.module.css';
 
 export type AdminProfileProps = {
-  user: AdminUser;
+  user: ProfileUser;
   items: ProfileMenuItem[];
   soonLabel: string;
   menuLabel: string;
   onNavigate?: () => void;
+  onLogout?: () => void;
 };
 
-export function AdminProfile({ user, items, soonLabel, menuLabel, onNavigate }: AdminProfileProps) {
+export function AdminProfile({ user, items, soonLabel, menuLabel, onNavigate, onLogout }: AdminProfileProps) {
   return (
     <Menu position="bottom-end" width={240} shadow="lg" withinPortal>
       <Menu.Target>
@@ -28,7 +29,7 @@ export function AdminProfile({ user, items, soonLabel, menuLabel, onNavigate }: 
                 {user.name}
               </Text>
               <Text size="xs" c="dimmed" lh={1.2}>
-                {user.role}
+                {user.roleLabel}
               </Text>
             </div>
             <Icon name="chevronDown" size={16} className={classes.chevron} />
@@ -51,6 +52,14 @@ export function AdminProfile({ user, items, soonLabel, menuLabel, onNavigate }: 
           );
           const icon = <Icon name={item.icon} size={16} />;
           const color = item.danger ? 'danger' : undefined;
+
+          if (item.action === 'logout') {
+            return (
+              <Menu.Item key={item.label} leftSection={icon} color={color} onClick={onLogout}>
+                {content}
+              </Menu.Item>
+            );
+          }
 
           if (item.href && !item.soon) {
             return (

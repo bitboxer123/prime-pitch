@@ -5,10 +5,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import { Inter, Unbounded } from 'next/font/google';
-import { AppLayout } from '@/components/layout';
-import { brand, routes } from '@/config';
-import { adminUser, profileMenu, sidebarGroups } from '@/data/navigation';
-import { layoutTexts } from '@/data/texts';
+import { brand } from '@/config';
 import { Providers } from './providers';
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-body', display: 'swap' });
@@ -31,18 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ColorSchemeScript defaultColorScheme="dark" forceColorScheme="dark" />
       </head>
       <body suppressHydrationWarning>
-        <Providers>
-          <AppLayout
-            brand={brand}
-            homeHref={routes.home}
-            sidebarGroups={sidebarGroups}
-            user={adminUser}
-            profileMenu={profileMenu}
-            texts={layoutTexts}
-          >
-            {children}
-          </AppLayout>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

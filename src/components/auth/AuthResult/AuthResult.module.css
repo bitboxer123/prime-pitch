@@ -1,0 +1,52 @@
+.card {
+  width: 100%;
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+.content {
+  text-align: center;
+}
+
+.title {
+  font-size: var(--mantine-h3-font-size);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.icon[data-tone='success'] {
+  background-color: color-mix(in srgb, var(--app-success) 16%, transparent);
+  color: var(--app-success);
+}
+
+.icon[data-tone='info'],
+.icon[data-tone='loading'] {
+  background-color: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.icon[data-tone='error'] {
+  background-color: var(--app-error-soft);
+  color: var(--app-error);
+}
+
+.spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  animation: auth-spin 0.8s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

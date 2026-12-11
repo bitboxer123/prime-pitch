@@ -9,6 +9,8 @@ import {
   Modal,
   Notification,
   Pagination,
+  PasswordInput,
+  PinInput,
   SegmentedControl,
   Select,
   Table,
@@ -85,5 +87,11 @@ export const components = {
   Notification: Notification.extend({
     defaultProps: { radius: 'md' },
     classNames: { root: classes.notification },
+  }),
+  PasswordInput: PasswordInput.extend({
+    classNames: { input: classes.input, label: classes.label },
+  }),
+  PinInput: PinInput.extend({
+    classNames: { input: classes.input },
   }),
 };

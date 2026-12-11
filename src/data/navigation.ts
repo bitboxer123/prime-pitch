@@ -1,5 +1,5 @@
 import { routes } from '@/config';
-import type { AdminUser, NavGroup, ProfileMenuItem } from '@/types';
+import type { NavGroup, ProfileMenuItem } from '@/types';
 
 export const sidebarGroups: NavGroup[] = [
   {
@@ -14,25 +14,18 @@ export const sidebarGroups: NavGroup[] = [
   {
     title: 'Администрирование',
     items: [
-      { href: routes.import, label: 'Импорт данных', icon: 'upload', soon: true },
-      { href: routes.settings, label: 'Настройки', icon: 'settings', soon: true },
+      { href: routes.import, label: 'Импорт данных', icon: 'upload', soon: true, roles: ['admin'] },
+      { href: routes.settings, label: 'Настройки', icon: 'settings', soon: true, roles: ['admin'] },
     ],
   },
   {
     title: 'Разработка',
-    items: [{ href: routes.uiKit, label: 'UI Kit', icon: 'eye' }],
+    items: [{ href: routes.uiKit, label: 'UI Kit', icon: 'eye', roles: ['admin'] }],
   },
 ];
 
-export const adminUser: AdminUser = {
-  name: 'Администратор',
-  role: 'Полный доступ',
-  email: 'admin@primepitch.dev',
-  initials: 'АД',
-};
-
 export const profileMenu: ProfileMenuItem[] = [
   { label: 'Мой профиль', icon: 'user', soon: true },
-  { label: 'Настройки', icon: 'settings', href: routes.settings },
-  { label: 'Выйти', icon: 'logout', soon: true, danger: true },
+  { label: 'Настройки', icon: 'settings', href: routes.settings, soon: true },
+  { label: 'Выйти', icon: 'logout', danger: true, action: 'logout' },
 ];

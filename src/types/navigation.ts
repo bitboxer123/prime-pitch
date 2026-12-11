@@ -1,4 +1,5 @@
 import type { IconName } from '@/components/ui';
+import type { Role } from './auth';
 
 export type NavItem = {
   href: string;
@@ -6,6 +7,8 @@ export type NavItem = {
   icon: IconName;
   /** Раздел ещё не готов — показываем пометку «Скоро» */
   soon?: boolean;
+  /** Кому виден пункт. Не указано — всем вошедшим */
+  roles?: Role[];
 };
 
 export type NavGroup = {
@@ -13,10 +16,10 @@ export type NavGroup = {
   items: NavItem[];
 };
 
-export type AdminUser = {
+export type ProfileUser = {
   name: string;
-  role: string;
   email: string;
+  roleLabel: string;
   initials: string;
 };
 
@@ -26,4 +29,6 @@ export type ProfileMenuItem = {
   href?: string;
   soon?: boolean;
   danger?: boolean;
+  /** Действие вместо ссылки */
+  action?: 'logout';
 };

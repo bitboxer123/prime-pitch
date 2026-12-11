@@ -5,3 +5,6 @@ export * from './matches';
 export * from './standings';
 export * from './strings';
 export * from './dashboard';
+export * from './validation';
+export * from './navigation';
+export * from './messages';

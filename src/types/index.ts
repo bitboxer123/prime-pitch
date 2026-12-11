@@ -8,3 +8,4 @@ export * from './ui';
 export * from './texts';
 export * from './navigation';
 export * from './dashboard';
+export * from './auth';

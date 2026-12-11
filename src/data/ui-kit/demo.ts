@@ -20,6 +20,7 @@ export const uiKitNavGroups = [
       { id: 'tables', label: '5. Таблицы и пагинация' },
       { id: 'overlays', label: '6. Модальные окна и подсказки' },
       { id: 'feedback', label: '7. Уведомления, загрузка, пусто' },
+      { id: 'auth', label: '8. Авторизация' },
     ],
   },
   {

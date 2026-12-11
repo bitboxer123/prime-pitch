@@ -34,6 +34,8 @@ export type DataTableProps<T> = {
 };
 
 const HEADER_HEIGHT = 40;
+/** Если строк мало, сообщение закрывает и заголовки, чтобы не наезжать на них */
+const MIN_OVERLAY_BODY_HEIGHT = 160;
 
 export function DataTable<T>({
   columns,
@@ -65,12 +67,15 @@ export function DataTable<T>({
     overlay = <EmptyState compact title={emptyTitle} description={emptyDescription} action={emptyAction} />;
   }
 
+  const coverHeader = Boolean(overlay) && pageSize * rowHeight < MIN_OVERLAY_BODY_HEIGHT;
+
   return (
     <div>
-      <Table.ScrollContainer minWidth={minWidth}>
-        <div className={classes.wrapper}>
-          <Table highlightOnHover={!overlay}>
-            <Table.Thead>
+      <div className={classes.wrapper}>
+        {/* Пока показано сообщение, прокручивать таблицу незачем */}
+        <Table.ScrollContainer minWidth={overlay ? 0 : minWidth}>
+          <Table highlightOnHover={!overlay} className={classes.table}>
+            <Table.Thead className={coverHeader ? classes.hiddenHead : undefined}>
               <Table.Tr style={{ height: HEADER_HEIGHT }}>
                 {columns.map((column) => (
                   <Table.Th key={column.key} w={column.width} ta={column.align} visibleFrom={column.visibleFrom}>
@@ -85,7 +90,12 @@ export function DataTable<T>({
                   <Table.Tr key={`skeleton-${index}`} style={{ height: rowHeight }}>
                     {columns.map((column) => (
                       <Table.Td key={column.key} visibleFrom={column.visibleFrom}>
-                        <Skeleton height={14} radius="sm" />
+                        <Skeleton
+                          height={14}
+                          radius="sm"
+                          className={classes.skeleton}
+                          data-align={column.align ?? 'left'}
+                        />
                       </Table.Td>
                     ))}
                   </Table.Tr>
@@ -108,14 +118,18 @@ export function DataTable<T>({
               ))}
             </Table.Tbody>
           </Table>
+        </Table.ScrollContainer>
 
-          {overlay && (
-            <div className={classes.overlay} style={{ top: HEADER_HEIGHT }}>
-              {overlay}
-            </div>
-          )}
-        </div>
-      </Table.ScrollContainer>
+        {overlay && (
+          <div
+            className={classes.overlay}
+            data-cover={coverHeader || undefined}
+            style={{ top: coverHeader ? 0 : HEADER_HEIGHT }}
+          >
+            {overlay}
+          </div>
+        )}
+      </div>
 
       {pagination && (
         <div className={classes.pagination}>

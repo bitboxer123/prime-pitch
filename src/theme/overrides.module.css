@@ -48,6 +48,11 @@
 
 .input[data-error] {
   border-color: var(--app-error);
+  color: var(--app-text);
+}
+
+.input[data-error]::placeholder {
+  color: var(--app-text-subtle);
 }
 
 .input[data-error]:focus {

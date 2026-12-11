@@ -1,10 +1,11 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import type { ReactNode } from 'react';
-import type { AdminUser, LayoutTexts, NavGroup, ProfileMenuItem } from '@/types';
+import { authApi } from '@/lib/api/auth';
+import type { LayoutTexts, NavGroup, ProfileMenuItem, ProfileUser } from '@/types';
 import { AdminProfile } from '../AdminProfile';
 import { AppHeader, type AppHeaderProps } from '../AppHeader';
 import { Sidebar } from '../Sidebar';
@@ -13,16 +14,36 @@ import classes from './AppLayout.module.css';
 export type AppLayoutProps = {
   brand: AppHeaderProps['brand'];
   homeHref: string;
+  loginHref: string;
   sidebarGroups: NavGroup[];
-  user: AdminUser;
+  user: ProfileUser;
   profileMenu: ProfileMenuItem[];
   texts: LayoutTexts;
   children: ReactNode;
 };
 
-export function AppLayout({ brand, homeHref, sidebarGroups, user, profileMenu, texts, children }: AppLayoutProps) {
+export function AppLayout({
+  brand,
+  homeHref,
+  loginHref,
+  sidebarGroups,
+  user,
+  profileMenu,
+  texts,
+  children,
+}: AppLayoutProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpened, { toggle, close }] = useDisclosure(false);
+
+  const logout = async () => {
+    try {
+      await authApi.logout();
+    } finally {
+      router.replace(loginHref);
+      router.refresh();
+    }
+  };
 
   const isActive = (href: string) => (href === homeHref ? pathname === href : pathname.startsWith(href));
 
@@ -48,6 +69,7 @@ export function AppLayout({ brand, homeHref, sidebarGroups, user, profileMenu, t
               soonLabel={texts.soon}
               menuLabel={texts.profileMenu}
               onNavigate={close}
+              onLogout={logout}
             />
           }
         />

@@ -6,3 +6,4 @@ export * from './player';
 export * from './layout';
 export * from './dashboard';
 export * from './sections';
+export * from './auth';

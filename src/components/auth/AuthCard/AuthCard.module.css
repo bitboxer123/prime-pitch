@@ -1,0 +1,27 @@
+.card {
+  width: 100%;
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+.title {
+  font-size: var(--mantine-h3-font-size);
+}
+
+.footer {
+  margin-top: var(--mantine-spacing-lg);
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--app-border);
+  text-align: center;
+  font-size: var(--mantine-font-size-sm);
+  color: var(--app-text-muted);
+}
+
+.footer a {
+  color: var(--app-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,40 @@
+.dock {
+  position: fixed;
+  right: var(--mantine-spacing-md);
+  bottom: var(--mantine-spacing-md);
+  z-index: 300;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.panel {
+  width: min(24rem, calc(100vw - 2 * var(--mantine-spacing-md)));
+  max-height: calc(100dvh - 2 * var(--mantine-spacing-md));
+  overflow-y: auto;
+  box-shadow: var(--mantine-shadow-xl);
+}
+
+.row {
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--app-border);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.link {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  font-size: var(--mantine-font-size-xs);
+  color: var(--app-text-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--app-text);
+  border-color: var(--app-primary);
+}
